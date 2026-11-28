@@ -3,6 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import classification_report
 from imblearn.over_sampling import RandomOverSampler
 
 columes = [
@@ -79,3 +81,12 @@ sum(y_train == 1)  # 7396
 sum(y_train == 0)  # 7396
 
 # Data is now completely formatted and we are now ready to train the model.
+
+# 1st = kNN
+
+knn_model = KNeighborsClassifier(n_neighbors=3)
+knn_model.fit(x_train, y_train)
+
+y_pred = knn_model.predict(x_test)
+
+print(classification_report(y_test, y_pred))  # accuracy  0.81
