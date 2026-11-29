@@ -99,3 +99,15 @@ nb_model = nb_model.fit(x_train, y_train)
 
 y_pred = nb_model.predict(x_test)
 print(classification_report(y_test, y_pred))  #  accuracy  0.71
+
+# 3rd = Logistic Regression
+
+from sklearn.linear_model import LogisticRegression
+
+lg_model = LogisticRegression()
+lg_model = lg_model.fit(x_train, y_train)
+
+y_pred = lg_model.predict(x_test)
+print(classification_report(y_test, y_pred))  #  accuracy  0.77
+
+# 4th = Support vector machines (svm)
