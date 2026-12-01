@@ -54,3 +54,13 @@ def get_xy(dataframe, ylabel, xlabels=None):
     y = dataframe[ylabel].values.reshape(-1, 1)
     data = np.hstack((x, y))
     return data, x, y
+
+
+_, x_train_temp, y_train_temp = get_xy(train, "bike_count", xlabels=["temp"])
+_, x_valid_temp, y_valid_temp = get_xy(valid, "bike_count", xlabels=["temp"])
+_, x_test_temp, y_test_temp = get_xy(test, "bike_count", xlabels=["temp"])
+
+temp_reg = LinearRegression()
+temp_reg.fit(x_train_temp, y_train_temp)
+
+print(temp_reg.coef_, temp_reg.intercept_, temp_reg.score(x_test_temp, y_test_temp))
