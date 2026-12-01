@@ -64,3 +64,5 @@ temp_reg = LinearRegression()
 temp_reg.fit(x_train_temp, y_train_temp)
 
 print(temp_reg.coef_, temp_reg.intercept_, temp_reg.score(x_test_temp, y_test_temp))
+# [[19.90862587]] [393.77476482] 0.3883693945086132 means temp has only 0.38 effect on bike_count.
+# not 0 so not bad
