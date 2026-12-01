@@ -1,10 +1,10 @@
-import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
+import numpy as np
+import pandas as pd
 from imblearn.over_sampling import RandomOverSampler
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
 columes = [
     "fLength",
@@ -81,6 +81,8 @@ sum(y_train == 0)  # 7396
 
 # Data is now completely formatted and we are now ready to train the model.
 
+
+# Classification ***
 # 1st = kNN
 from sklearn.neighbors import KNeighborsClassifier
 
@@ -120,3 +122,5 @@ svm_model = svm_model.fit(x_train, y_train)
 
 y_pred = svm_model.predict(x_test)
 print(classification_report(y_test, y_pred))  # accuracy  0.85
+
+# End of classification.
