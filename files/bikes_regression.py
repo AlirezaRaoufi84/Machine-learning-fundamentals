@@ -1,1 +1,56 @@
-import
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import copy
+from imblearn.over_sampling import RandomOverSampler
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+
+columns = [
+    "bike_count",
+    "hour",
+    "temp",
+    "humidity",
+    "wind",
+    "visibility",
+    "Dew_point_temp",
+    "radiation",
+    "rain",
+    "snow",
+    "functional",
+]
+
+df = pd.read_csv("../data/SeoulBikeData.csv").drop(
+    ["Date", "Holiday", "Seasons"], axis=1
+)
+df.columns = columns
+df["functional"] = (df["functional"] == "Yes").astype(int)
+df = df[df["hour"] == 12]
+df = df.drop(["hour", "wind", "visibility", "functional"], axis=1)
+
+for label in df.columns[1:]:
+    plt.scatter(df[label], df["bike_count"])
+    plt.title("label")
+    plt.ylabel("bike count at noon")
+    plt.xlabel(label)
+    plt.show()
+
+train, temp = train_test_split(df, test_size=0.4, random_state=42)
+valid, test = train_test_split(temp, test_size=0.5, random_state=42)
+
+
+def get_xy(dataframe, ylabel, xlabels=None):
+    dataframe = copy.deepcopy(dataframe)
+    if not xlabels:
+        x = dataframe[[c for c in dataframe.columns if c != ylabel]].value
+    else:
+        if len(xlabels) == 1:
+            x = dataframe[xlabels[0]].values.reshape(-1, 1)
+        else:
+            x = dataframe[xlabels].values
+    y = dataframe[ylabel].values.reshape(-1, 1)
+    data = np.hstack((x, y))
+    return data, x, y
