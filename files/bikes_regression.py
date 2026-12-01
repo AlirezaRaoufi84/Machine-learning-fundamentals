@@ -4,7 +4,6 @@ import pandas as pd
 import seaborn as sns
 import copy
 from imblearn.over_sampling import RandomOverSampler
-from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
