@@ -1,12 +1,10 @@
+import copy
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
-import copy
-from imblearn.over_sampling import RandomOverSampler
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
 
 columns = [
     "bike_count",
@@ -29,14 +27,14 @@ df.columns = columns
 df["functional"] = (df["functional"] == "Yes").astype(int)
 df = df[df["hour"] == 12]
 df = df.drop(["hour", "wind", "visibility", "functional"], axis=1)
-"""
+
 for label in df.columns[1:]:
     plt.scatter(df[label], df["bike_count"])
     plt.title("label")
     plt.ylabel("bike count at noon")
     plt.xlabel(label)
     plt.show()
-"""
+
 train, temp = train_test_split(df, test_size=0.4, random_state=42)
 valid, test = train_test_split(temp, test_size=0.5, random_state=42)
 
