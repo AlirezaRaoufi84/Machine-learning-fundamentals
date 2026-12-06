@@ -80,6 +80,7 @@ print(all_reg.score(x_test, y_test))  # 0.4598200253856244
 y_pred_lr = all_reg.predict(x_test)
 
 
+# MSE manual
 def MSE(y_pred, y_real):
     return (np.square(y_pred - y_real)).mean()
 
@@ -96,3 +97,21 @@ limits = [0, 1700]
 plt.xlim(limits)
 plt.ylim(limits)
 _ = plt.plot(limits, limits, c="red")
+
+# XGBoost Regression
+
+from xgboost import XGBRegressor
+from sklearn.metrics import (
+    mean_absolute_error,  # mean_squared_error , #root_mean_squared_error
+)
+# we can import all kinds of method to calculate the error from xgboost library.
+
+model = XGBRegressor(n_estimators=100, learning_rate=0.1, max_depth=5, random_state=42)
+
+model.fit(x_train, y_train)
+
+predictions = model.predict(x_test)
+
+mae = mean_absolute_error(y_test, predictions)
+
+print("MAE:", mae)
