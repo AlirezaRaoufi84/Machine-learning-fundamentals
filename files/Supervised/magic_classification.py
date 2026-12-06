@@ -6,6 +6,7 @@ from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
+
 columes = [
     "fLength",
     "fWidth",
@@ -122,5 +123,20 @@ svm_model = svm_model.fit(x_train, y_train)
 
 y_pred = svm_model.predict(x_test)
 print(classification_report(y_test, y_pred))  # accuracy  0.85
+# 5th: XGBoost
+
+from xgboost import XGBClassifier
+
+XG_model = XGBClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42,
+    eval_metric="logloss",
+)
+
+XG_model = XG_model.fit(x_train, y_train)
+
+y_pred = XG_model.predict(x_test)
 
 # End of classification.
